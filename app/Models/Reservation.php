@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['nom', 'telephone'])]
 class Reservation extends Model
-{
+    {
     /** @use HasFactory<\Database\Factories\ReservationFactory> */
     use HasFactory;
 

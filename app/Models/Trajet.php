@@ -35,4 +35,20 @@ class Trajet extends Model
     {
         return $this->hasMany(Reservation::class);
     }
+
+    /**
+     * Get the number of seats still available for the trajet.
+     */
+    public function placesRestantes(): int
+    {
+        return max(0, $this->places - $this->reservations()->count());
+    }
+
+    /**
+     * Determine whether the trajet is full.
+     */
+    public function isCompete(): bool
+    {
+        return $this->placesRestantes() === 0;
+    }
 }
